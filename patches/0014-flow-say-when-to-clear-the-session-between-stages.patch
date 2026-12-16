@@ -1,7 +1,7 @@
-From f0e56ecfc69e549e694fc7b0036284f57138aede Mon Sep 17 00:00:00 2001
+From af1c1ba61edcb92fe872541df51a7c87a1a7fc16 Mon Sep 17 00:00:00 2001
 From: pocoteto <pocoteto@localhost>
 Date: Sun, 8 Nov 2026 18:06:01 +0000
-Subject: [PATCH] flow: say when to clear the session between stages
+Subject: [PATCH 14/14] flow: say when to clear the session between stages
 
 ---
  skills/flow/SKILL.md | 1 +

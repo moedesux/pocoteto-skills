@@ -1,7 +1,7 @@
-From 9652fda359dfa4165277685cc67f55a6fcffdc98 Mon Sep 17 00:00:00 2001
+From ee9a07c406a090fd92029d84265cdfd96b50ae4b Mon Sep 17 00:00:00 2001
 From: pocoteto <p@x>
 Date: Wed, 14 Oct 2026 03:59:26 +0200
-Subject: [PATCH 03/12] implement, implement-spec: Proof gate on the real
+Subject: [PATCH 03/14] implement, implement-spec: Proof gate on the real
  surface, then code-review plus interrogate at close-out
 
 ---
@@ -10,7 +10,7 @@ Subject: [PATCH 03/12] implement, implement-spec: Proof gate on the real
  2 files changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/skills/implement-spec/SKILL.md b/skills/implement-spec/SKILL.md
-index 73d36c2..53ccac3 100644
+index df8aaa3..f75e08e 100644
 --- a/skills/implement-spec/SKILL.md
 +++ b/skills/implement-spec/SKILL.md
 @@ -29,13 +29,18 @@ Communication to and from subagents should be sparse. Communicate primarily thro
@@ -31,33 +31,33 @@ index 73d36c2..53ccac3 100644
 +
 +   Fix the findings you agree with in a single fresh **implementer subagent**, and dismiss the rest with a one-line reason each. Then re-run every ticket's Proof against the integration branch tip, since merges can break a ticket that passed in its own worktree.
  
- 8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+ 8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
  
 diff --git a/skills/implement/SKILL.md b/skills/implement/SKILL.md
-index bd49e47..646b80d 100644
+index 0bdad76..b6ac8ad 100644
 --- a/skills/implement/SKILL.md
 +++ b/skills/implement/SKILL.md
 @@ -6,12 +6,19 @@ disable-model-invocation: true
  
  Implement the work described by the user in the spec or tickets.
  
--If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
-+If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask. Note the ticket's **Proof** line: it is the definition of done for close-out step 1.
+-If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
++If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask. Note the ticket's **Proof** line: it is the definition of done for close-out step 1.
  
  Call the Skill tool with "tdd" where possible, at pre-agreed seams.
  
  Run typechecking regularly, single test files regularly, and the full test suite once at the end.
  
--Once done, call the Skill tool with "code-review" to review the work.
+-Once done, commit your work to the current branch.
 +## Close-out
  
--Commit your work to the current branch.
+-Then call the Skill tool with "code-review" to review the work. Commit any fixes on top.
 +Run these in order. Each catches something the others miss.
 +
 +1. **Prove it works.** Read the `principle-prove-it-works` skill's SKILL.md and follow it. Drive the surface the ticket's Proof line names and observe the result it names. If the ticket has no Proof line, pick the surface a user of this change would touch. Green tests are not this step. If a project-local `verify` skill exists (made by `/create-verification-skill`), use it.
-+2. **Spec and standards.** Call the Skill tool with "code-review" to review the work. Its Spec axis checks you built what the ticket asked for.
++2. **Commit, then spec and standards.** Commit your work to the current branch, then call the Skill tool with "code-review" to review the work. Its Spec axis checks you built what the ticket asked for.
 +3. **Adversarial review.** Read the `interrogate` skill's SKILL.md and follow it over the same diff. It is user-invoked, so open its file rather than calling the Skill tool. Use the ticket or spec as the intent in its Step 2 instead of asking the user. Skip this step only for trivial diffs (copy, config, one-line fixes) and say you skipped it.
-+4. Fix what steps 2 and 3 raise that you agree with. Dismiss the rest with a one-line reason each.
++4. Fix what steps 2 and 3 raise that you agree with. Dismiss the rest with a one-line reason each. Commit the fixes on top.
 +
 +Commit your work to the current branch. In your report, show the Proof evidence (the command and its output, or what you observed on screen), then the review findings and what you did with each.
 -- 

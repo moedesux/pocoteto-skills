@@ -1,7 +1,7 @@
-From c525f78f77df7e40554cc2069650071d5bd09900 Mon Sep 17 00:00:00 2001
+From 6afcd1f8181aa45daf9dd0431c28c0ee0b87c496 Mon Sep 17 00:00:00 2001
 From: pocoteto <p@x>
 Date: Wed, 14 Oct 2026 12:45:26 +0200
-Subject: [PATCH 07/12] Ticket rules: shape sketch and Touches in to-tickets;
+Subject: [PATCH 07/14] Ticket rules: shape sketch and Touches in to-tickets;
  WORKING-A-TICKET gate, ownership, spec-first new behaviour, contradiction
  stop, regression re-run, shared-seam serialization in implement and
  implement-spec
@@ -29,12 +29,12 @@ index 96e23a6..bd19d6a 100644
  | 4b. Build the whole spec | `/implement-spec` (parallel, one integration branch) or `/poteto-mode autopilot-stack` | Same, across the task graph |
  | 5. Review | Runs inside stage 4: `code-review` (Spec and Standards axes), then `interrogate` (multi-model attack) | Findings fixed or dismissed with a reason |
 diff --git a/skills/implement-spec/SKILL.md b/skills/implement-spec/SKILL.md
-index 53ccac3..ce373c7 100644
+index f75e08e..bd0b76a 100644
 --- a/skills/implement-spec/SKILL.md
 +++ b/skills/implement-spec/SKILL.md
 @@ -14,6 +14,8 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
  
- Start every subagent with a fresh context window.
+ Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
  
 +Two tickets whose **Touches** lines name the same seam also block each other: the lower-numbered one goes first. Every implementer follows the `to-tickets` skill's [WORKING-A-TICKET.md](../to-tickets/WORKING-A-TICKET.md).
 +
@@ -56,12 +56,12 @@ index 53ccac3..ce373c7 100644
  5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
  
 diff --git a/skills/implement/SKILL.md b/skills/implement/SKILL.md
-index 646b80d..f9e1f6d 100644
+index b6ac8ad..ff8d4cb 100644
 --- a/skills/implement/SKILL.md
 +++ b/skills/implement/SKILL.md
 @@ -8,6 +8,8 @@ Implement the work described by the user in the spec or tickets.
  
- If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask. Note the ticket's **Proof** line: it is the definition of done for close-out step 1.
+ If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask. Note the ticket's **Proof** line: it is the definition of done for close-out step 1.
  
 +If the work comes from tickets, read the `to-tickets` skill's [WORKING-A-TICKET.md](../to-tickets/WORKING-A-TICKET.md) and follow it: run the gate before you start, build only the criteria this ticket owns, route new behaviour through the spec, and stop on a contradiction.
 +
@@ -74,11 +74,11 @@ index 646b80d..f9e1f6d 100644
  
 -1. **Prove it works.** Read the `principle-prove-it-works` skill's SKILL.md and follow it. Drive the surface the ticket's Proof line names and observe the result it names. If the ticket has no Proof line, pick the surface a user of this change would touch. Green tests are not this step. If a project-local `verify` skill exists (made by `/create-verification-skill`), use it.
 +1. **Prove it works.** Read the `principle-prove-it-works` skill's SKILL.md and follow it. Drive the surface the ticket's Proof line names and observe the result it names. Then re-run the Proof of every ticket already closed, per WORKING-A-TICKET.md rule 5. If the ticket has no Proof line, pick the surface a user of this change would touch. Green tests are not this step. If a project-local `verify` skill exists (made by `/create-verification-skill`), use it.
- 2. **Spec and standards.** Call the Skill tool with "code-review" to review the work. Its Spec axis checks you built what the ticket asked for.
+ 2. **Commit, then spec and standards.** Commit your work to the current branch, then call the Skill tool with "code-review" to review the work. Its Spec axis checks you built what the ticket asked for.
  3. **Adversarial review.** Read the `interrogate` skill's SKILL.md and follow it over the same diff. It is user-invoked, so open its file rather than calling the Skill tool. Use the ticket or spec as the intent in its Step 2 instead of asking the user. Skip this step only for trivial diffs (copy, config, one-line fixes) and say you skipped it.
- 4. Fix what steps 2 and 3 raise that you agree with. Dismiss the rest with a one-line reason each.
+ 4. Fix what steps 2 and 3 raise that you agree with. Dismiss the rest with a one-line reason each. Commit the fixes on top.
 diff --git a/skills/to-tickets/SKILL.md b/skills/to-tickets/SKILL.md
-index b87dd70..e5ac0df 100644
+index 40c6680..b7df32a 100644
 --- a/skills/to-tickets/SKILL.md
 +++ b/skills/to-tickets/SKILL.md
 @@ -16,12 +16,14 @@ The issue tracker and triage label vocabulary should have been provided to you.
