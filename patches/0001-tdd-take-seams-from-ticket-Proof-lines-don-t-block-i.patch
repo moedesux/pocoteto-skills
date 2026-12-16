@@ -1,7 +1,7 @@
-From df516d43f2a1966776bb39ee587079a20858c77a Mon Sep 17 00:00:00 2001
+From da02d5b2c5d9f0fd82690af29c486142142eac63 Mon Sep 17 00:00:00 2001
 From: pocoteto <p@x>
 Date: Wed, 14 Oct 2026 03:59:00 +0200
-Subject: [PATCH 01/12] tdd: take seams from ticket Proof lines, don't block
+Subject: [PATCH 01/14] tdd: take seams from ticket Proof lines, don't block
  inside poteto-mode; absorb pstack tdd's impractical-test escape and evidence
  report
 
@@ -10,7 +10,7 @@ Subject: [PATCH 01/12] tdd: take seams from ticket Proof lines, don't block
  1 file changed, 10 insertions(+)
 
 diff --git a/skills/tdd/SKILL.md b/skills/tdd/SKILL.md
-index 01eadaa..1f42b79 100644
+index 2b63efb..de5ad4a 100644
 --- a/skills/tdd/SKILL.md
 +++ b/skills/tdd/SKILL.md
 @@ -23,6 +23,8 @@ A **seam** is the public boundary you test at: the interface where you observe b
@@ -22,7 +22,7 @@ index 01eadaa..1f42b79 100644
  When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
  
  ## Anti-patterns
-@@ -36,3 +38,11 @@ When the shape of that interface is itself in question (how deep the module is,
+@@ -37,3 +39,11 @@ When the shape of that interface is itself in question (how deep the module is,
  - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
  - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
  - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.

@@ -11,6 +11,7 @@ Matt's skills own alignment (grilling, `GLOSSARY.md`, spec, tickets). pstack, in
 - Cross-pack "which command now?": `/flow`, not `ask-matt` or `pstack:poteto-help`.
 - Models: pocoteto follows pstack's defaults, with code-writing delegates on `sonnet` (`feature, refactoring` in `pstack-models.md`). A sheet written before pstack 0.9.88 still says `opus` there; `setup.sh` points it out.
 - Rules the agent keeps breaking go in `CODING_STANDARDS.md` (create it if it doesn't exist), which `code-review` enforces. When `pstack:correct` adds a rule table, put it there and leave a one-line pointer here.
+- `/pstack:no-prose` leaves this pocoteto block (between its markers) alone: many of its rules only matter in multi-ticket runs a short ablation won't exercise, and `setup.sh` would put them back. Change these rules in the pocoteto repo instead.
 
 **Inside `pstack:poteto-mode`, on any playbook:**
 1. If a ticket, spec, or `GLOSSARY.md` exists for the work, read it before the playbook's first step, with the ADRs in the area. Glossary terms name every type and function you introduce. If a term is missing or ambiguous, use the closest one and list the gap in your reply for the next `/grill-with-docs`. Don't invent vocabulary.

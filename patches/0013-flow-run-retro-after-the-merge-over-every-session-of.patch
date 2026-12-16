@@ -1,8 +1,8 @@
-From 1ff5977c2a8536df6a0053ab0cb58c9a5619aaca Mon Sep 17 00:00:00 2001
+From 5b1cb170042c7c89a9d8b6414ca0cec9b67ddaf4 Mon Sep 17 00:00:00 2001
 From: pocoteto <pocoteto@localhost>
 Date: Sun, 8 Nov 2026 17:55:00 +0000
-Subject: [PATCH] flow: run retro after the merge, over every session of the
- run
+Subject: [PATCH 13/14] flow: run retro after the merge, over every session of
+ the run
 
 ---
  skills/flow/SKILL.md | 2 +-

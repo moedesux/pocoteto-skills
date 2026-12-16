@@ -1,7 +1,7 @@
-From 5eb95722b43fd80f91c5a8e58bce9a806da84301 Mon Sep 17 00:00:00 2001
+From 2ac7c6af43c41f3fdc0a38553d8e1814b2bb0fb8 Mon Sep 17 00:00:00 2001
 From: pocoteto <p@x>
 Date: Wed, 14 Oct 2026 04:00:18 +0200
-Subject: [PATCH 04/12] Fence model-invoked overlaps (diagnosing-bugs, pr) away
+Subject: [PATCH 04/14] Fence model-invoked overlaps (diagnosing-bugs, pr) away
  from poteto-mode playbooks; retro hands findings to /correct, /reflect,
  architecture and glossary skills
 
@@ -36,7 +36,7 @@ index 84dd4fb..3f6f3c2 100644
    credits:
      skill: show-me
 diff --git a/skills/retro/SKILL.md b/skills/retro/SKILL.md
-index 12149ac..7b457b5 100644
+index 9b22ff7..66b7409 100644
 --- a/skills/retro/SKILL.md
 +++ b/skills/retro/SKILL.md
 @@ -24,6 +24,13 @@ The user has asked for a **retrospective**. You are suggesting improvements to t

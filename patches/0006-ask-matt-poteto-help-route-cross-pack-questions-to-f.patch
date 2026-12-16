@@ -1,7 +1,7 @@
-From 7fc8b42365b5144dc88564ed0293d9805a856f50 Mon Sep 17 00:00:00 2001
+From 73c3e08c141df6f454eb957c06d565c1f60fe3df Mon Sep 17 00:00:00 2001
 From: pocoteto <p@x>
 Date: Wed, 14 Oct 2026 04:01:08 +0200
-Subject: [PATCH 06/12] ask-matt, poteto-help: route cross-pack questions to
+Subject: [PATCH 06/14] ask-matt, poteto-help: route cross-pack questions to
  /flow
 
 ---
@@ -9,7 +9,7 @@ Subject: [PATCH 06/12] ask-matt, poteto-help: route cross-pack questions to
  1 file changed, 2 insertions(+)
 
 diff --git a/skills/ask-matt/SKILL.md b/skills/ask-matt/SKILL.md
-index 4bfeeb6..d617be6 100644
+index 91909d2..eb7127d 100644
 --- a/skills/ask-matt/SKILL.md
 +++ b/skills/ask-matt/SKILL.md
 @@ -8,6 +8,8 @@ disable-model-invocation: true
@@ -20,7 +20,7 @@ index 4bfeeb6..d617be6 100644
 +
  Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
  
- A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
+ A **flow** is a path through the skills. Most paths run along one **main flow**, and three **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 -- 
 2.43.0
 

@@ -1,7 +1,7 @@
-From b638a42a89453135c6ded09e4854c3740e3b8abc Mon Sep 17 00:00:00 2001
+From a2c16cc9dafac1d4e87de88bebd4a61838aeb769 Mon Sep 17 00:00:00 2001
 From: pocoteto <p@x>
 Date: Wed, 14 Oct 2026 03:59:08 +0200
-Subject: [PATCH 02/12] to-tickets: every ticket carries a Proof line naming
+Subject: [PATCH 02/14] to-tickets: every ticket carries a Proof line naming
  the real surface and observable result
 
 ---
@@ -9,7 +9,7 @@ Subject: [PATCH 02/12] to-tickets: every ticket carries a Proof line naming
  1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/skills/to-tickets/SKILL.md b/skills/to-tickets/SKILL.md
-index 9b77a01..b87dd70 100644
+index a31c1a4..40c6680 100644
 --- a/skills/to-tickets/SKILL.md
 +++ b/skills/to-tickets/SKILL.md
 @@ -29,7 +29,7 @@ Break the work into **tracer bullet** tickets.
